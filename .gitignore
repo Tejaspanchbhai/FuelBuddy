@@ -1,0 +1,16 @@
+# Ignore compiled class files 
+*.class 
+# Ignore packaged files 
+*.war 
+*.jar 
+# Ignore IDE specific files 
+.project 
+.classpath 
+.settings/ 
+.idea/ 
+*.iml 
+# Ignore logs 
+*.log 
+# Ignore build directories 
+build/ 
+target/ 

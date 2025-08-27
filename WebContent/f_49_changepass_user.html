@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Change Password</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #e3f2fd;
+            color: #333;
+            padding: 30px;
+            text-align: center;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 20px;
+            background-color: rgba(240, 248, 255, 0.6);
+        }
+
+        button {
+            background-color: #0077b6;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #005f8d;
+        }
+    </style>
+</head>
+<body>
+    <form action="ChangePass_user" method="post">
+        <h2>Change Password</h2>
+
+        <label for="old_pass">Enter Old Password</label>
+        <input type="text" id="old_pass" name="old_pass" required>
+
+        <label for="new_pass">Enter New Password</label>
+        <input type="password" id="new_pass" name="new_pass" required>
+
+        <button type="submit">Change Password</button>
+    </form>
+</body>
+</html>

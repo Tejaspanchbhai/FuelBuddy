@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Fuel Buddy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #ffffff);
+            color: #333;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header img {
+            position: absolute;
+            left: 20px;
+            top: 15px;
+            width: 180px;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #0077b6;
+            margin: 0;
+        }
+
+        .container {
+            margin-top: 100px;
+            width: 90%;
+            max-width: 1200px;
+            height: calc(100vh - 120px);
+            display: flex;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .sidebar h3 {
+            margin-bottom: 25px;
+            color: #0077b6;
+            font-size: 1.4em;
+        }
+
+        .sidebar a {
+            display: block;
+            margin: 10px 0;
+            padding: 12px 20px;
+            border-radius: 30px;
+            background: #fff;
+            color: #0077b6;
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(0, 119, 182, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background: #0077b6;
+            color: #fff;
+        }
+
+        .icon {
+            margin-right: 10px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .section {
+            display: none;
+            height: 100%;
+        }
+
+        .section h3 {
+            margin-bottom: 15px;
+            color: #023e8a;
+        }
+
+        .section iframe {
+            width: 100%;
+            height: 90%;
+            border: none;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(sectionId).style.display = 'block';
+        }
+
+        function injectCSS(iframe) {
+            const style = document.createElement('style');
+            style.textContent = 'body { color: #000 !important; background: rgba(255,255,255,0.95) !important; font-family: Poppins, sans-serif !important; } table { color: #000 !important; }';
+            iframe.contentDocument.head.appendChild(style);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('iframe').forEach(iframe => {
+                iframe.onload = () => injectCSS(iframe);
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="header">
+    
+        <h1>Fuel Buddy</h1>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>Admin Dashboard</h3>
+            <a href="javascript:void(0)" onclick="showSection('pending_fuel_station')"><i class="fas fa-hourglass-half icon"></i>Pending Fuel Stations</a>
+            <a href="javascript:void(0)" onclick="showSection('approved_fuel_station')"><i class="fas fa-check icon"></i>Approved Fuel Stations</a>
+            <a href="javascript:void(0)" onclick="showSection('disapproved_fuel_station')"><i class="fas fa-times icon"></i>Disapproved Fuel Stations</a>
+            <a href="javascript:void(0)" onclick="showSection('view_users')"><i class="fas fa-users icon"></i>View Users</a>
+        </div>
+
+        <div class="content">
+            <div id="pending_fuel_station" class="section">
+                <h3>Pending Fuel Stations</h3>
+                <iframe src="f_11_view_pending_fuelStation.jsp"></iframe>
+            </div>
+            <div id="approved_fuel_station" class="section">
+                <h3>Approved Fuel Stations</h3>
+                <iframe src="f_12_view_approved_fuelStation.jsp"></iframe>
+            </div>
+            <div id="disapproved_fuel_station" class="section">
+                <h3>Disapproved Fuel Stations</h3>
+                <iframe src="f_13_view_disapproved_fuel_station.jsp"></iframe>
+            </div>
+            <div id="view_users" class="section">
+                <h3>View Users</h3>
+                <iframe src="f_9_view_users.jsp"></iframe>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
